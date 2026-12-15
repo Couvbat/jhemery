@@ -159,6 +159,11 @@ watch(
  * CSS, so a hidden tab costs nothing. At *calm* the wires are still and at *paused*
  * nothing moves, which `data-motion` on the root says for both; the OS setting says it
  * for itself.
+ *
+ * No `:global()` around the root's attribute: in a scoped block Vue keeps only what is
+ * inside it, and `:global([data-motion]) .lab-packet` shipped as `[data-motion]`, which
+ * hid the whole document. Scoping marks the last compound alone, so this is already
+ * "a packet of this map under the root's attribute" (`__tests__/scoped-global.spec.ts`).
  */
 .lab-packet {
   fill: none;
@@ -176,7 +181,7 @@ watch(
     stroke-dashoffset: 0;
   }
 }
-:global([data-motion]) .lab-packet {
+[data-motion] .lab-packet {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
